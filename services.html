@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greatest Entertainment | Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e62b1e;
+            --secondary: #111111;
+            --bg-light: #f9f9f9;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+
+        header {
+            background: #ffffff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.4rem; font-weight: 700; line-height: 1.1; color: var(--secondary); display: flex; flex-direction: column; }
+        .logo span { color: var(--primary); font-weight: 400; font-size: 1.1rem; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary); }
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+        .hamburger div { width: 25px; height: 3px; background-color: var(--secondary); transition: var(--transition); }
+
+        .page-hero {
+            height: 45vh;
+            background: linear-gradient(rgba(17,17,17,0.82), rgba(17,17,17,0.65)), url('image_14.png') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 70px;
+            padding: 0 20px;
+        }
+        .page-hero h1 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; animation: fadeInDown 0.8s ease; }
+        .page-hero p { font-size: 1rem; opacity: 0.85; margin-top: 0.5rem; animation: fadeInUp 0.8s ease 0.2s; animation-fill-mode: both; }
+
+        .services-section { padding: 5rem 5%; background: #ffffff; }
+        .section-title { text-align: center; font-size: 2rem; font-weight: 700; margin-bottom: 3rem; }
+        .section-title span { color: var(--primary); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: var(--bg-light);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: var(--transition);
+        }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
+        .service-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .service-card-body { padding: 2rem; }
+        .service-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .service-card-body h3 { font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-bottom: 0.75rem; }
+        .service-card-body p { color: #555; line-height: 1.8; }
+
+        .process-section { padding: 5rem 5%; background: var(--bg-light); }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .process-step { padding: 2rem; }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+        .process-step h3 { font-weight: 700; margin-bottom: 0.5rem; }
+        .process-step p { color: #666; font-size: 0.95rem; }
+
+        .cta-section {
+            background: var(--secondary);
+            color: var(--text-light);
+            text-align: center;
+            padding: 5rem 5%;
+        }
+        .cta-section h2 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+        .cta-section p { opacity: 0.8; margin-bottom: 2rem; }
+        .btn {
+            padding: 14px 36px;
+            background: var(--primary);
+            color: var(--text-light);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(230,43,30,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+        .btn:hover { background: #b82218; transform: translateY(-3px); box-shadow: 0 15px 25px rgba(230,43,30,0.4); }
+
+        footer { background: #0a0a0a; color: var(--text-light); text-align: center; padding: 2rem 5%; font-size: 0.9rem; opacity: 0.9; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .nav-links { position: absolute; right: -100%; top: 70px; flex-direction: column; background: #ffffff; width: 100%; text-align: center; padding: 2rem 0; box-shadow: 0 10px 15px rgba(0,0,0,0.1); transition: var(--transition); }
+            .nav-links.active { right: 0; }
+            .hamburger { display: flex; }
+            .hamburger.toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .hamburger.toggle .line2 { opacity: 0; }
+            .hamburger.toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GREATEST<span>ENTERTAINMENT</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html" style="color: var(--primary);">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <h1>Our Services</h1>
+        <p>Everything you need for a world-class event</p>
+    </section>
+
+    <section class="services-section">
+        <h2 class="section-title">What We <span>Offer</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="image_3.png" alt="Marquee Tents">
+                <div class="service-card-body">
+                    <div class="service-icon">⛺</div>
+                    <h3>Marquee Tents</h3>
+                    <p>High-quality, spacious marquee tents capable of hosting hundreds of guests, perfectly suited for outdoor conditions in any weather.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="image_14.png" alt="DJ Equipment">
+                <div class="service-card-body">
+                    <div class="service-icon">🎧</div>
+                    <h3>Pro Sound &amp; DJ Equipment</h3>
+                    <p>Industry-standard Pioneer DJ setups and powerful PA systems to keep your event loud and crystal clear from start to finish.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="image_11.png" alt="Stage and Trussing">
+                <div class="service-card-body">
+                    <div class="service-icon">🎪</div>
+                    <h3>Stage &amp; Trussing</h3>
+                    <p>Professional staging solutions with heavy-duty trussing and vibrant lighting for performances, presentations and ceremonies.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="image_15.png" alt="PA Systems">
+                <div class="service-card-body">
+                    <div class="service-icon">🔊</div>
+                    <h3>PA &amp; Speaker Systems</h3>
+                    <p>Premium line-array and subwoofer configurations for outdoor events of all sizes — from intimate gatherings to stadium-scale festivals.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="image_13.png" alt="Tent Interiors">
+                <div class="service-card-body">
+                    <div class="service-icon">✨</div>
+                    <h3>Tent Interior Setup</h3>
+                    <p>Elegant interior finishing — draping, lighting, flooring, and décor elements to transform your marquee into a stunning venue.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="image_4.png" alt="Full Event Production">
+                <div class="service-card-body">
+                    <div class="service-icon">🎬</div>
+                    <h3>Full Event Production</h3>
+                    <p>End-to-end event production management — from planning and logistics through to on-site execution and teardown.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <h2 class="section-title">How It <span>Works</span></h2>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Get in Touch</h3>
+                <p>Contact us with your event details — date, venue, guest count, and requirements.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>We Plan Together</h3>
+                <p>Our team works with you to design the perfect setup for your occasion.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>We Set Up</h3>
+                <p>Our crew arrives early and handles all logistics, structures, and technical setup.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>You Enjoy</h3>
+                <p>Relax and enjoy your event while we manage everything behind the scenes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to Start Planning?</h2>
+        <p>Let's bring your vision to life. Reach out today and get a free quote.</p>
+        <a href="contact.html" class="btn">Book Us Today</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Greatest Entertainment Events and Projects. | Nkandla, Thalami, KwaZulu-Natal</p>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('toggle');
+        });
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('toggle');
+        }));
+    </script>
+</body>
+</html>

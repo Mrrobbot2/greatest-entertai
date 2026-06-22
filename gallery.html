@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greatest Entertainment | Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e62b1e;
+            --secondary: #111111;
+            --bg-light: #f9f9f9;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+
+        header {
+            background: #ffffff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.4rem; font-weight: 700; line-height: 1.1; color: var(--secondary); display: flex; flex-direction: column; }
+        .logo span { color: var(--primary); font-weight: 400; font-size: 1.1rem; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary); }
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+        .hamburger div { width: 25px; height: 3px; background-color: var(--secondary); transition: var(--transition); }
+
+        .page-hero {
+            height: 45vh;
+            background: linear-gradient(rgba(17,17,17,0.82), rgba(17,17,17,0.65)), url('image_16.png') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 70px;
+            padding: 0 20px;
+        }
+        .page-hero h1 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; animation: fadeInDown 0.8s ease; }
+        .page-hero p { font-size: 1rem; opacity: 0.85; margin-top: 0.5rem; animation: fadeInUp 0.8s ease 0.2s; animation-fill-mode: both; }
+
+        .gallery-section { padding: 5rem 5%; background: #ffffff; }
+        .section-title { text-align: center; font-size: 2rem; font-weight: 700; margin-bottom: 3rem; }
+        .section-title span { color: var(--primary); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.07); }
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(230,43,30,0.0);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-item:hover .overlay { background: rgba(17,17,17,0.35); }
+        .gallery-item .overlay span {
+            color: #fff;
+            font-size: 2rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover .overlay span { opacity: 1; }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 28px;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: var(--transition);
+        }
+        .lightbox-close:hover { color: var(--primary); }
+        .lightbox-prev, .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: var(--transition);
+            user-select: none;
+        }
+        .lightbox-prev { left: 16px; }
+        .lightbox-next { right: 16px; }
+        .lightbox-prev:hover, .lightbox-next:hover { background: var(--primary); }
+
+        footer { background: #0a0a0a; color: var(--text-light); text-align: center; padding: 2rem 5%; font-size: 0.9rem; opacity: 0.9; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .nav-links { position: absolute; right: -100%; top: 70px; flex-direction: column; background: #ffffff; width: 100%; text-align: center; padding: 2rem 0; box-shadow: 0 10px 15px rgba(0,0,0,0.1); transition: var(--transition); }
+            .nav-links.active { right: 0; }
+            .hamburger { display: flex; }
+            .hamburger.toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .hamburger.toggle .line2 { opacity: 0; }
+            .hamburger.toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+            .lightbox-prev, .lightbox-next { font-size: 1.8rem; padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GREATEST<span>ENTERTAINMENT</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html" style="color: var(--primary);">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <h1>Event Gallery</h1>
+        <p>A showcase of our work across Nkandla and KwaZulu-Natal</p>
+    </section>
+
+    <section class="gallery-section">
+        <h2 class="section-title">Our <span>Events</span></h2>
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item" onclick="openLightbox(0)"><img src="image_16.png" alt="Full Event with Marquee and Stage"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(1)"><img src="image_6.png" alt="Pioneer DJ and Elegant Interior"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(2)"><img src="image_11.png" alt="Arch Stage with Sound System"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(3)"><img src="image.png" alt="Branded Microphones"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(4)"><img src="image_3.png" alt="Marquee Tent Exterior"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(5)"><img src="image_4.png" alt="Live Stage Performance"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(6)"><img src="image_14.png" alt="Pioneer DJ Decks Setup"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(7)"><img src="image_12.png" alt="Arch Stage at Golden Hour"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(8)"><img src="image_5.png" alt="Marquee Tent Landscape"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(9)"><img src="image_13.png" alt="Elegant Tent Interior"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(10)"><img src="image_2.png" alt="Lit Stage with Full Sound Rig"><div class="overlay"><span>&#9654;</span></div></div>
+            <div class="gallery-item" onclick="openLightbox(11)"><img src="image_15.png" alt="PA Speaker System"><div class="overlay"><span>&#9654;</span></div></div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-prev" onclick="changeImage(-1)">&#8249;</span>
+        <img id="lightboxImg" src="" alt="">
+        <span class="lightbox-next" onclick="changeImage(1)">&#8250;</span>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Greatest Entertainment Events and Projects. | Nkandla, Thalami, KwaZulu-Natal</p>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('toggle');
+        });
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('toggle');
+        }));
+
+        const images = Array.from(document.querySelectorAll('.gallery-item img')).map(img => img.src);
+        let current = 0;
+
+        function openLightbox(index) {
+            current = index;
+            document.getElementById('lightboxImg').src = images[current];
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function changeImage(dir) {
+            current = (current + dir + images.length) % images.length;
+            document.getElementById('lightboxImg').src = images[current];
+        }
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeImage(1);
+            if (e.key === 'ArrowLeft') changeImage(-1);
+        });
+    </script>
+</body>
+</html>

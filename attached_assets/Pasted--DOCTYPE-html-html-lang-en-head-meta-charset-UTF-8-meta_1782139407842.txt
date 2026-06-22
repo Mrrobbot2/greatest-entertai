@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greatest Entertainment | Home</title>
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Advanced Base & Variables */
+        :root {
+            --primary: #e62b1e;
+            --secondary: #111111;
+            --bg-light: #f9f9f9;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Modern Navigation */
+        header {
+            background: #ffffff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--secondary);
+            display: flex;
+            flex-direction: column;
+        }
+        .logo span {
+            color: var(--primary);
+            font-weight: 400;
+            font-size: 1.1rem;
+        }
+        
+        /* Desktop Menu */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(17, 17, 17, 0.8), rgba(17, 17, 17, 0.6)), url('image_2.png') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--text-light);
+            margin-top: 60px; /* Offset for fixed header */
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s;
+            animation-fill-mode: both;
+        }
+        
+        /* Advanced Buttons */
+        .btn {
+            padding: 12px 30px;
+            background: var(--primary);
+            color: var(--text-light);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(230, 43, 30, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            background: #b82218;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(230, 43, 30, 0.4);
+        }
+
+        /* Quick Highlights Section */
+        .highlights {
+            padding: 5rem 5%;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            background: #ffffff;
+        }
+        .highlight-box {
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        .highlight-box:hover {
+            transform: translateY(-10px);
+        }
+        .highlight-box h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: #ffffff;
+                width: 100%;
+                text-align: center;
+                padding: 2rem 0;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                transition: var(--transition);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+            }
+            /* Hamburger Animation */
+            .hamburger.toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .hamburger.toggle .line2 { opacity: 0; }
+            .hamburger.toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            GREATEST
+            <span>ENTERTAINMENT</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" style="color: var(--primary);">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+        <div class="hamburger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Setting The Stage For Excellence</h1>
+        <p>Premium marquee tents, professional sound, and elite event production in Nkandla, Thalami, and beyond.</p>
+        <a href="about.html"><button class="btn">Discover Our Work</button></a>
+    </section>
+
+    <section class="highlights">
+        <div class="highlight-box">
+            <h3>Elite Audio</h3>
+            <p>Industry-standard Pioneer DJ equipment and massive sound systems for crystal clear audio.</p>
+        </div>
+        <div class="highlight-box">
+            <h3>Premium Structures</h3>
+            <p>From heavy-duty stages to beautiful marquee tents tailored for any weather condition.</p>
+        </div>
+        <div class="highlight-box">
+            <h3>Expert Team</h3>
+            <p>Led by Njabulo Sangweni, our technical crew ensures your event runs flawlessly.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Greatest Entertainment Events and Projects. | Designed for Excellence</p>
+    </footer>
+
+    <!-- Interactive Mobile Menu Script -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('toggle');
+        });
+    </script>
+</body>
+</html>
