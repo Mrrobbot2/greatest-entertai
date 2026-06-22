@@ -39,8 +39,8 @@
 
         /* Page Hero */
         .page-hero {
-            height: 45vh;
-            background: linear-gradient(rgba(17,17,17,0.82), rgba(17,17,17,0.65)), url('image_10.png') center/cover no-repeat;
+            position: relative;
+            height: 55vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -49,7 +49,25 @@
             color: var(--text-light);
             margin-top: 70px;
             padding: 0 20px;
+            overflow: hidden;
         }
+        .ph-slides { position: absolute; inset: 0; }
+        .ph-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center top;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+        .ph-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(17,17,17,0.75), rgba(17,17,17,0.58));
+        }
+        .ph-slide.active { opacity: 1; }
+        .ph-content { position: relative; z-index: 2; }
         .page-hero h1 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; animation: fadeInDown 0.8s ease; }
         .page-hero p { font-size: 1rem; opacity: 0.85; margin-top: 0.5rem; animation: fadeInUp 0.8s ease 0.2s; animation-fill-mode: both; }
 
@@ -168,8 +186,14 @@
     </header>
 
     <section class="page-hero">
-        <h1>About Us</h1>
-        <p>Our story, our team, our passion for events</p>
+        <div class="ph-slides">
+            <div class="ph-slide active" style="background-image: url('team_4.jpeg'); background-position: center center;"></div>
+            <div class="ph-slide" style="background-image: url('image_18.png'); background-position: center top;"></div>
+        </div>
+        <div class="ph-content">
+            <h1>About Us</h1>
+            <p>Our story, our team, our passion for events</p>
+        </div>
     </section>
 
     <section class="about-section">
@@ -275,6 +299,15 @@
             navLinks.classList.remove('active');
             hamburger.classList.remove('toggle');
         }));
+
+        // Page hero slideshow
+        const phSlides = document.querySelectorAll('.ph-slide');
+        let phCurrent = 0;
+        setInterval(() => {
+            phSlides[phCurrent].classList.remove('active');
+            phCurrent = (phCurrent + 1) % phSlides.length;
+            phSlides[phCurrent].classList.add('active');
+        }, 5000);
     </script>
 </body>
 </html>
