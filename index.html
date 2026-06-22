@@ -43,19 +43,7 @@
             z-index: 1000;
             box-shadow: 0 4px 20px rgba(0,0,0,0.05);
         }
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 700;
-            line-height: 1.1;
-            color: var(--secondary);
-            display: flex;
-            flex-direction: column;
-        }
-        .logo span {
-            color: var(--primary);
-            font-weight: 400;
-            font-size: 1.1rem;
-        }
+        .logo img { height: 52px; width: auto; display: block; }
         .nav-links {
             display: flex;
             gap: 2rem;
@@ -283,14 +271,20 @@
         }
 
         /* Footer */
-        footer {
-            background: #0a0a0a;
-            color: var(--text-light);
-            text-align: center;
-            padding: 2rem 5%;
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
+        .site-footer { background: #111111; color: rgba(255,255,255,0.75); font-family: 'Poppins', sans-serif; }
+        .footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; padding: 4rem 5%; max-width: 1200px; margin: 0 auto; }
+        .footer-logo { height: 60px; width: auto; filter: brightness(0) invert(1); }
+        .footer-brand p { margin-top: 1rem; font-size: 0.9rem; line-height: 1.7; color: rgba(255,255,255,0.6); }
+        .footer-col h4 { color: #fff; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.2rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); display: inline-block; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.6rem; }
+        .footer-col ul li a { color: rgba(255,255,255,0.65); transition: color 0.3s; font-size: 0.9rem; }
+        .footer-col ul li a:hover { color: var(--primary); }
+        .footer-col p { font-size: 0.9rem; margin-bottom: 0.7rem; line-height: 1.6; color: rgba(255,255,255,0.65); }
+        .footer-col p a { color: rgba(255,255,255,0.65); transition: color 0.3s; }
+        .footer-col p a:hover { color: var(--primary); }
+        .footer-bottom { text-align: center; padding: 1.2rem 5%; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+        @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 5%; } }
 
         @keyframes fadeInDown {
             from { opacity: 0; transform: translateY(-30px); }
@@ -328,10 +322,7 @@
 <body>
 
     <header>
-        <div class="logo">
-            GREATEST
-            <span>ENTERTAINMENT</span>
-        </div>
+        <a href="index.html" class="logo"><img src="logo.jpeg" alt="Greatest Entertainment Events and Projects"></a>
         <ul class="nav-links">
             <li><a href="index.html" style="color: var(--primary);">Home</a></li>
             <li><a href="about.html">About Us</a></li>
@@ -405,8 +396,32 @@
         <a href="contact.html" class="btn-outline">Get In Touch</a>
     </section>
 
-    <footer>
-        <p>&copy; 2026 Greatest Entertainment Events and Projects. | Nkandla, Ethalaneni, KwaZulu-Natal</p>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col footer-brand">
+                <img src="logo.jpeg" alt="Greatest Entertainment Events and Projects" class="footer-logo">
+                <p>Convenient Service For Your Occasion. Professional event production across KwaZulu-Natal.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>&#128205; Nkandla, Ethalaneni<br>KwaZulu-Natal, South Africa</p>
+                <p>&#128222; <a href="tel:+27764391659">076 439 1659</a></p>
+                <p>&#128172; <a href="https://wa.me/27764391659" target="_blank">WhatsApp Us</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Greatest Entertainment Events and Projects. All rights reserved.</p>
+        </div>
     </footer>
 
     <style>
